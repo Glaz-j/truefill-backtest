@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use TrueFill in research, please cite this repository."
+title: "TrueFill Backtest"
+type: software
+authors:
+  - name: GlazJ
+version: 0.1.0
+date-released: 2026-07-23
+repository-code: "https://github.com/Glaz-j/truefill-backtest"
+license: MIT

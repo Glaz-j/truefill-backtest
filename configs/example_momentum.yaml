@@ -1,0 +1,80 @@
+version: truefill-v0.1
+
+data:
+  bars_path: ../examples/data/bars.csv
+  status_path: ../examples/data/status.csv
+  require_point_in_time_status: true
+
+signal:
+  score_path: ../examples/data/momentum_scores.csv
+  score_column: score
+  start: '2025-01-02'
+  end: '2025-01-06'
+  target_slots: 2
+  filter_star_st_or_delisting: true
+  filter_all_st: false
+  allowed_prefixes: [SH, SZ]
+  excluded_code_prefixes: []
+  equity_only: true
+  post_failure_replacement: false
+  selection_buffer_rank: 0
+  rebalance_interval_signals: 1
+  resize_retained_positions: true
+
+account:
+  initial_cash: 200000.0
+  reserve_cash: 0.0
+  reserve_cash_ratio: 0.0
+  liquidate_at_end: true
+
+execution:
+  trade_time: open
+  lot_size: 100
+  settlement_days: 1
+  buy_slippage_bps: 5.0
+  sell_slippage_bps: 5.0
+  block_one_word_limit_up: true
+  block_one_word_limit_down: true
+  opened_limit_min_amount_multiple: 20.0
+  max_daily_amount_participation: 0.10
+  allow_partial_fills: false
+
+fees:
+  commission_rate: 0.00025
+  minimum_commission: 5.0
+  transfer_fee_rate: 0.00001
+  stamp_duty_rate_before_2023_08_28: 0.001
+  stamp_duty_rate_from_2023_08_28: 0.0005
+
+scenarios:
+  ideal_account:
+    signal:
+      filter_star_st_or_delisting: false
+    execution:
+      lot_size: 1
+      settlement_days: 0
+      buy_slippage_bps: 0.0
+      sell_slippage_bps: 0.0
+      block_one_word_limit_up: false
+      block_one_word_limit_down: false
+      opened_limit_min_amount_multiple: 0.0
+      max_daily_amount_participation: 1.0
+    fees:
+      commission_rate: 0.0
+      minimum_commission: 0.0
+      transfer_fee_rate: 0.0
+      stamp_duty_rate_before_2023_08_28: 0.0
+      stamp_duty_rate_from_2023_08_28: 0.0
+
+  tradable_zero_cost:
+    execution:
+      buy_slippage_bps: 0.0
+      sell_slippage_bps: 0.0
+    fees:
+      commission_rate: 0.0
+      minimum_commission: 0.0
+      transfer_fee_rate: 0.0
+      stamp_duty_rate_before_2023_08_28: 0.0
+      stamp_duty_rate_from_2023_08_28: 0.0
+
+  full_cost: {}
